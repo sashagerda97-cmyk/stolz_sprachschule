@@ -284,7 +284,6 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1
 const stars=(n,max=3)=>`<span class="st" aria-label="${n} из ${max}">${Array.from({length:max},(_,i)=>STAR.replace('<svg',`<svg class="${i<n?'on':''}"`)).join('')}</span>`;
 const SRC=n=>(window.IMGDATA&&window.IMGDATA[n])||('img/'+n+(n==='logo'?'.png':'.jpg'));
 const IMG=(n,alt)=>`<img src="${SRC(n)}" alt="${alt}">`;
-const CTA_URL='';
 const ALT={banane:'Банан',buch:'Книга',hund:'Собака',schere:'Ножницы',tasse:'Чашка',bett:'Кровать',stift:'Карандаш',lampe:'Лампа',ball:'Мяч',apfel:'Яблоко',uhr:'Часы',karotte:'Морковь',stuhl:'Стул',tomate:'Помидор',muetze:'Шапка',schluessel:'Ключ'};
 const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
 // Wortlisten: Schlüssel = geschriebene Form; Wert = [Begriff, Anzeige mit Artikel, Region, Wort in Deutschland]
@@ -346,7 +345,7 @@ const B5HI='Помнишь erklären? Там мы объясняли, <b>как 
 const VN={a:'das Auto',f:'das Flugzeug'};
 const TAKE=['nennen = только слова, ровно столько, сколько просят.','beschreiben = какое оно: цвет и приметы. Без «schön».','erklären = как и почему это происходит — шаг за шагом: Zuerst, Dann, Deshalb, Zum Schluss.','vergleichen = что общее и что разное.','begründen = моё мнение + weil + настоящая причина. «Weil ich es will» — это не причина!'];
 
-const fresh=()=>({scr:'map',lvl:1,p:0,t1:[['','',''],['','','']],m1:[[0,0,0],[0,0,0]],sh:[],t2:'',h2:[],f2:0,e1:[],e2:[null,null,null,null],e2h:[],e2bad:[],b1:0,pd:PARTS.map(n=>Array(n).fill(0)),pe:PARTS.map(n=>Array(n).fill(0)),st:PARTS.map(n=>Array(n).fill(0)),done:[0,0,0,0,0],z4:{},c4:null,v5:null,r5:[],msg:null,model:null,cta:0});
+const fresh=()=>({scr:'map',lvl:1,p:0,t1:[['','',''],['','','']],m1:[[0,0,0],[0,0,0]],sh:[],t2:'',h2:[],f2:0,e1:[],e2:[null,null,null,null],e2h:[],e2bad:[],b1:0,pd:PARTS.map(n=>Array(n).fill(0)),pe:PARTS.map(n=>Array(n).fill(0)),st:PARTS.map(n=>Array(n).fill(0)),done:[0,0,0,0,0],z4:{},c4:null,v5:null,r5:[],msg:null,model:null});
 let S=fresh(),shake=[],nw=null,burst=0,focusTo=null;
 
 const L=()=>S.lvl-1;
@@ -505,9 +504,6 @@ function vWin(){
 function vFinal(){
  return `<section class="final"><img class="cupimg" src="${SRC('pokal')}" alt="Золотой кубок"><h1>Du bist Operator-Profi!</h1><p class="sub">${stars(3)} ${total()} von ${MAXS} Sternen</p>
  <div class="merk"><h2>Deine Superkräfte</h2><ul>${OPS.map((o,i)=>`<li style="--c:var(${o.c})"><b>${o.op}</b><span>${POWER[i]}</span>${stars(lstars(i))}</li>`).join('')}</ul></div>
- <div class="par"><div class="brand sm"><img class="logo" src="${SRC('logo')}" alt="Alexandra Stolz"><span>Sprachschule</span></div><p class="l">Для родителей</p><h2>Ребёнок знает ответ, но теряет баллы?</h2>
- <p>Часто дело не в знаниях, а в глаголе задания: ребёнок описывает, когда просили объяснить, или пишет «мне нравится» без причины. На пробном уроке покажем, как работать с операторами на заданиях из его тетради.</p>
- ${CTA_URL?`<a class="btn" href="${CTA_URL}" target="_blank" rel="noopener">Записаться на пробный урок</a>`:`<button class="btn" data-a="cta">Записаться на пробный урок</button>${S.cta?'<p class="small">Здесь будет ссылка на запись в школу.</p>':''}`}</div>
  <div class="act" style="justify-content:center;margin-top:26px"><button class="btn ghost" data-a="again">Nochmal spielen</button></div></section>`;
 }
 function render(){
@@ -526,7 +522,6 @@ function act(a,v){
  else if(a==='nl'){S.lvl++;S.p=0;S.msg=null;S.model=null;S.scr='play';if(S.lvl===5)say('',B5HI);top()}
  else if(a==='final'){if(!S.done.every(Boolean))return;S.scr='final';top()}
  else if(a==='again'){S=fresh();top()}
- else if(a==='cta'){S.cta=1}
  else if(a==='c1'){if(pdone())return;check1()}
  else if(a==='sh'){if(pdone())return;const x=SHOES[+v];if(!x)return;if(x.ok){finish();S.model='Meine Turnschuhe sind weiß. Sie haben zwei rosa Streifen und einen Klettverschluss.';say('ok','<b>Genau!</b> Каждая деталь описания помогла: цвет, полоски, липучки. Теперь твоя очередь описывать!')}else{err();S.sh.push(+v);shake=['s'+v];say('h',x.no)}}
  else if(a==='undo'){if(pdone())return;S.t2=S.h2.length?S.h2.pop():S.t2.replace(/\s*\S+\s*$/,'');S.f2=0;S.msg=null}
